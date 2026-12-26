@@ -1,0 +1,10 @@
+Q|Giao thức nào đảm bảo dữ liệu tới đích đúng thứ tự và không mất?|UDP|TCP|IP|ICMP|B
+Q|Hàm nào đổi số 32 bit từ thứ tự byte máy sang thứ tự byte mạng?|htons|ntohl|htonl|inet_pton|C
+Q|Thứ tự byte mạng (network byte order) là kiểu nào?|Little-endian|Big-endian|Tùy hệ điều hành|Tùy kiến trúc CPU|B
+Q|recv() trả về 0 trên socket TCP nghĩa là gì?|Chưa có dữ liệu|Lỗi kết nối|Đối phương đã đóng kết nối|Bộ đệm đầy|C
+Q|Cờ nào giúp send() không sinh tín hiệu SIGPIPE khi đối phương đã đóng?|MSG_PEEK|MSG_DONTWAIT|MSG_NOSIGNAL|MSG_OOB|C
+Q|Vì sao cần đặt SO_REUSEADDR trước bind() trên server?|Tăng tốc độ gửi|Bind lại cổng còn kết nối ở TIME_WAIT|Cho phép nhận broadcast|Tăng kích thước bộ đệm|B
+Q|Lời gọi nào chuyển socket sang trạng thái chờ kết nối?|connect()|accept()|listen()|bind()|C
+Q|send() trên socket TCP chặn có thể trả về số byte nhỏ hơn yêu cầu không?|Không bao giờ|Có, nên cần vòng lặp send_all|Chỉ với UDP|Chỉ khi lỗi|B
+Q|Cổng TCP được biểu diễn bằng số nguyên bao nhiêu bit?|8|16|32|64|B
+Q|Hàm nào là lựa chọn an toàn thay cho inet_addr() khi đổi chuỗi IPv4?|inet_ntoa|gethostbyname|inet_pton|inet_aton|C
