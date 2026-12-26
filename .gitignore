@@ -1,0 +1,17 @@
+# File bien dich C
+server
+client
+*.o
+*.out
+
+# File tam Python va giao dien
+__pycache__/
+*.pyc
+.exam_gui_resume.json
+nguoi_dung/
+
+# File he thong / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
