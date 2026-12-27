@@ -291,8 +291,12 @@ static int format_answers(const member_t *m, int count, char *buf)
     for (int q = 0; q < count; q++) {
         if (m->answers[q] == NO_ANSWER)
             continue;
-        used += snprintf(buf + used, ANSWERS_BUF_LEN - (size_t)used, "%s%d %c",
+        size_t rem = ANSWERS_BUF_LEN - (size_t)used;
+        int n = snprintf(buf + used, rem, "%s%d %c",
                          used > 0 ? "\n" : "", q + 1, m->answers[q]);
+        if (n <= 0 || (size_t)n >= rem)
+            break;
+        used += n;
     }
     return used;
 }
@@ -718,7 +722,7 @@ int room_join(session_t *s, int room_id)
     if (rc == 0 && paper_len >= 0)
         rc = session_send(s, MSG_PAPER, paper, (size_t)paper_len);
     for (int i = 0; i < name_count && rc == 0; i++) {
-        snprintf(text, sizeof(text), "%s %s", STR_EVENT_JOINED, names[i]);
+        snprintf(text, sizeof(text), "%s %.*s", STR_EVENT_JOINED, NAME_MAX_LEN, names[i]);
         rc = session_send_text(s, MSG_EVENT, text);
     }
     free(paper);
